@@ -230,7 +230,7 @@ if ('serviceWorker' in navigator) {
     walk(document.body);
     document.documentElement.lang=lang;
     const btn=document.getElementById("langToggle");
-    if(btn) btn.textContent=lang==="vi"?"VI | EN":"EN | VI";
+    if(btn){ const label=lang==="vi"?"VI | EN":"EN | VI"; if(btn.textContent!==label) btn.textContent=label; }
     document.title=lang==="vi"?"JVF Agriculture Map – Việt Nam 2025":"JVF Agriculture Map – Vietnam 2025";
   }
   window.addEventListener("DOMContentLoaded",()=>{
