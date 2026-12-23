@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:linear-gradient(115deg,#104b34,#19734b);color:white;padding:22px 28px 24px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1500px;margin:auto}
-.brand{font-size:12px;letter-spacing:.16em;font-weight:800;opacity:.85}.year{border:1px solid #ffffff55;padding:7px 12px;border-radius:20px;font-size:12px}
+.brand{font-size:12px;letter-spacing:.16em;font-weight:800;opacity:.85}.year{border:1px solid #ffffff55;padding:7px 12px;border-radius:20px;font-size:12px}.lang-btn{border:1px solid #ffffff88;background:#ffffff18;color:white;padding:7px 12px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px}
 h1{font-size:clamp(24px,3vw,36px);margin:12px 0 4px;letter-spacing:-.04em}.sub{color:#d3e9dc;font-size:14px}
 main{max-width:1500px;margin:22px auto;padding:0 22px 36px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
@@ -37,7 +37,7 @@ select,input{font:inherit;color:var(--ink);border:1px solid #dce5df;border-radiu
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head><body>
-<header><div class="top"><div class="brand">AGRICULTURE INTELLIGENCE</div><div class="year">DỮ LIỆU NĂM 2025</div></div>
+<header><div class="top"><div class="brand">AGRICULTURE INTELLIGENCE</div><div style="display:flex;align-items:center;gap:8px"><div class="year">DỮ LIỆU NĂM 2025</div><button class="lang-btn" id="langToggle" type="button">VI | EN</button></div></div>
 <h1>JVF Agriculture Map – Bản đồ Nông nghiệp Việt Nam</h1><div class="sub">Tra cứu diện tích và sản lượng 14 nhóm cây trồng trên 34 tỉnh, thành phố</div></header>
 <main>
 <section class="kpis">
@@ -153,4 +153,93 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<script>
+(function(){
+  const dict = [
+    ["JVF Agriculture Map – Bản đồ Nông nghiệp Việt Nam","JVF Agriculture Map – Vietnam Agricultural Map"],
+    ["Tra cứu diện tích và sản lượng 14 nhóm cây trồng trên 34 tỉnh, thành phố","Explore area and production of 14 crop groups across 34 provinces and cities"],
+    ["DỮ LIỆU NĂM 2025","2025 DATA"],
+    ["SỐ TỈNH / THÀNH PHỐ","NUMBER OF PROVINCES / CITIES"],
+    ["Theo danh mục hành chính 2025","Based on the 2025 administrative list"],
+    ["NHÓM CÂY TRỒNG","CROP GROUPS"],
+    ["Có dữ liệu trong file Excel","Available in the Excel workbook"],
+    ["TỔNG DIỆN TÍCH CÂY ĐANG CHỌN","TOTAL AREA OF SELECTED CROP"],
+    ["Hecta (ha), theo dữ liệu nguồn","Hectares (ha), according to source data"],
+    ["TỔNG SẢN LƯỢNG","TOTAL PRODUCTION"],
+    ["Theo đơn vị của chỉ tiêu","In the indicator's reported unit"],
+    ["Đơn vị: ","Unit: "],
+    ["Chọn cây trồng","Select crop"],
+    ["Chỉ tiêu bản đồ","Map indicator"],
+    ["Diện tích (ha)","Area (ha)"],
+    ["Sản lượng","Production"],
+    ["Tìm tỉnh / thành phố","Search province / city"],
+    ["Ví dụ: Đắk Lắk, Đồng Nai...","e.g. Dak Lak, Dong Nai..."],
+    ["Đặt lại","Reset"],
+    ["Phân bố theo tỉnh, thành phố","Distribution by province / city"],
+    ["Thấp","Low"],
+    ["Cao","High"],
+    ["Nhấn vào tỉnh để xem chi tiết","Click a province to view details"],
+    ["Thông tin tỉnh / thành","Province / city information"],
+    ["Chi tiết lựa chọn","Selection details"],
+    ["Chọn một tỉnh trên bản đồ","Select a province on the map"],
+    ["Thông tin diện tích và sản lượng sẽ hiển thị tại đây.","Area and production information will appear here."],
+    ["Top 10 tỉnh theo chỉ tiêu đang chọn","Top 10 provinces by selected indicator"],
+    ["Bảng dữ liệu theo 34 tỉnh, thành phố","Data table for 34 provinces and cities"],
+    ["Tỉnh / thành phố","Province / city"],
+    ["Tỷ trọng diện tích","Share of total area"],
+    ["Nguồn và lưu ý dữ liệu","Data source and notes"],
+    ["Dữ liệu cây trồng được tổng hợp từ số liệu do Tổng cục Thống kê (GSO) công bố và được tổ chức trong workbook Excel gồm 14 sheet cây trồng, sheet tổng quan và sheet nguồn/phương pháp. Các chỉ tiêu và đơn vị tính được ghi theo workbook; một số cây trồng chỉ có số liệu tại một phần tỉnh/thành. Giá trị 0 trong dữ liệu nguồn được giữ nguyên, không tự suy diễn thành dữ liệu thiếu. Ranh giới hành chính 34 tỉnh/thành được tải từ bộ dữ liệu GeoJSON công khai; cần có kết nối Internet để hiển thị nền bản đồ.","Crop data are compiled from statistics published by the General Statistics Office of Vietnam (GSO) and organized in an Excel workbook containing 14 crop sheets, an overview sheet, and a sources/methodology sheet. Indicators and units follow the workbook; some crops have data for only a subset of provinces/cities. Zero values in the source data are retained and are not interpreted as missing data. The boundaries of the 34 provinces/cities are loaded from a public GeoJSON dataset; an Internet connection is required to display the map boundaries."],
+    ["Đang tải ranh giới bản đồ…","Loading map boundaries…"],
+    ["Đã tải ranh giới 34 tỉnh/thành; nền bản đồ chỉ hiển thị Việt Nam. Hoàng Sa và Trường Sa được đánh dấu vị trí tham chiếu.","Boundaries for 34 provinces/cities loaded; the map displays Vietnam only. Hoang Sa and Truong Sa are marked as reference locations."],
+    ["Có thể dùng offline sau khi hoàn tất lưu bộ nhớ đệm và mở lại ứng dụng một lần khi còn Internet.","Offline use may be available after the cache is populated and the app is reopened once while online."],
+    ["Không tải được lớp ranh giới tỉnh/thành. Vui lòng kiểm tra kết nối Internet hoặc mở lại trang.","Could not load provincial boundaries. Please check your Internet connection or reload the page."],
+    ["Chưa kích hoạt được chế độ offline; hãy mở ứng dụng qua HTTPS.","Offline mode could not be enabled; please open the app over HTTPS."],
+    ["Diện tích","Area"],
+    ["Năm ","Year "],
+    ["Dữ liệu hiển thị theo workbook nguồn. Tỉnh không có số liệu được cung cấp sẽ hiển thị 0 hoặc — tùy giá trị trong file.","Displayed values follow the source workbook. Provinces without supplied data are shown as 0 or — according to the file."],
+    ["Quần đảo Hoàng Sa","Hoang Sa Archipelago"],
+    ["Quần đảo Trường Sa","Truong Sa Archipelago"]
+  ];
+  let lang="vi";
+  const originalText=new WeakMap();
+  function translateText(value){
+    let out=value;
+    for(const [vi,en] of dict){
+      if(lang==="en") out=out.split(vi).join(en);
+      else out=out.split(en).join(vi);
+    }
+    return out;
+  }
+  function walk(node){
+    if(node.nodeType===Node.TEXT_NODE){
+      if(!originalText.has(node)) originalText.set(node,node.nodeValue);
+      node.nodeValue=translateText(originalText.get(node));
+      return;
+    }
+    if(node.nodeType!==Node.ELEMENT_NODE || ["SCRIPT","STYLE"].includes(node.tagName)) return;
+    if(node.tagName==="INPUT" && node.hasAttribute("placeholder")){
+      const raw=node.getAttribute("data-original-placeholder") || node.placeholder;
+      if(!node.hasAttribute("data-original-placeholder")) node.setAttribute("data-original-placeholder",raw);
+      node.placeholder=translateText(node.getAttribute("data-original-placeholder"));
+    }
+    for(const child of node.childNodes) walk(child);
+  }
+  function applyLanguage(){
+    walk(document.body);
+    document.documentElement.lang=lang;
+    const btn=document.getElementById("langToggle");
+    if(btn) btn.textContent=lang==="vi"?"VI | EN":"EN | VI";
+    document.title=lang==="vi"?"JVF Agriculture Map – Việt Nam 2025":"JVF Agriculture Map – Vietnam 2025";
+  }
+  window.addEventListener("DOMContentLoaded",()=>{
+    const btn=document.getElementById("langToggle");
+    if(btn) btn.addEventListener("click",()=>{lang=lang==="vi"?"en":"vi";applyLanguage();});
+    applyLanguage();
+    const observer=new MutationObserver(()=>applyLanguage());
+    observer.observe(document.body,{childList:true,subtree:true});
+  });
+})();
+</script>
+
 </body></html>
