@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jvf-agri-map-v4';
+const CACHE_NAME = 'jvf-agri-map-v5';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const EXTERNAL_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
