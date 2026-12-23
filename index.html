@@ -68,7 +68,7 @@ select,input{font:inherit;color:var(--ink);border:1px solid #dce5df;border-radiu
  <div class="table-wrap"><table><thead><tr><th>Tỉnh / thành phố</th><th>Diện tích (ha)</th><th>Sản lượng</th><th>Tỷ trọng diện tích</th></tr></thead><tbody id="dataTable"></tbody></table></div>
 </section>
 <section class="card source"><strong>Nguồn và lưu ý dữ liệu</strong><br>
-Dữ liệu cây trồng được lấy từ workbook Excel do người dùng cung cấp, gồm 14 sheet cây trồng, sheet tổng quan và sheet nguồn/phương pháp. Các chỉ tiêu API nguồn được ghi trong workbook; một số cây trồng chỉ có số liệu tại một phần tỉnh/thành. Giá trị 0 trong file được giữ nguyên, không tự suy diễn thành dữ liệu thiếu. Ranh giới hành chính 34 tỉnh/thành được tải từ bộ dữ liệu GeoJSON công khai; cần có kết nối Internet để hiển thị nền bản đồ.
+Nguồn dữ liệu thống kê cây trồng: Tổng cục Thống kê (GSO). Dữ liệu được tổng hợp theo 14 nhóm cây trồng, kèm sheet tổng quan và thông tin nguồn/phương pháp. Một số cây trồng chỉ có số liệu tại một phần tỉnh/thành. Giá trị 0 được giữ nguyên theo dữ liệu nguồn, không tự suy diễn thành dữ liệu thiếu. Ranh giới hành chính 34 tỉnh/thành được tải từ bộ dữ liệu GeoJSON công khai; cần có kết nối Internet để hiển thị nền bản đồ.
 <div id="mapStatus" class="status" style="margin-top:6px">Đang tải ranh giới bản đồ…</div></section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
