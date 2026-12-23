@@ -214,7 +214,8 @@ if ('serviceWorker' in navigator) {
   function walk(node){
     if(node.nodeType===Node.TEXT_NODE){
       if(!originalText.has(node)) originalText.set(node,node.nodeValue);
-      node.nodeValue=translateText(originalText.get(node));
+      const translated=translateText(originalText.get(node));
+      if(node.nodeValue!==translated) node.nodeValue=translated;
       return;
     }
     if(node.nodeType!==Node.ELEMENT_NODE || ["SCRIPT","STYLE"].includes(node.tagName)) return;
