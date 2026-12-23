@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jvf-agri-map-v2';
+const CACHE_NAME = 'jvf-agri-map-v3';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const EXTERNAL_ASSETS = [
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
@@ -40,6 +40,22 @@ self.addEventListener('fetch', event => {
   // Cache-first for app files and the external Leaflet/GeoJSON resources.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const isAppDocument = url.origin === self.location.origin &&
+      (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/'));
+    // Network-first for the app document so published text/code updates appear promptly.
+    if (isAppDocument) {
+      try {
+        const response = await fetch(req, { cache: 'no-store' });
+        if (response && response.ok) {
+          try { await cache.put('./index.html', response.clone()); } catch (_) {}
+        }
+        return response;
+      } catch (err) {
+        const cachedPage = await cache.match('./index.html');
+        if (cachedPage) return cachedPage;
+        throw err;
+      }
+    }
     const cached = await cache.match(req, { ignoreSearch: false }) || await cache.match(req.url);
     if (cached) return cached;
     try {
