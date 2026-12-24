@@ -243,6 +243,15 @@ if ('serviceWorker' in navigator) {
   }
   function applyLanguage(){
     walk(document.body);
+    // Explicitly translate native dropdown options using stable Vietnamese values.
+    const cropEnglish = {"Hồ tiêu":"Black Pepper","Mía":"Sugarcane","Mít":"Jackfruit","Nhãn":"Longan","Sắn":"Cassava","Sầu riêng":"Durian","Thanh long":"Dragon Fruit","Vải":"Lychee","Xoài":"Mango","Cà phê":"Coffee","Cao su":"Rubber","Chè":"Tea","Chuối":"Banana","Điều":"Cashew","Lúa gạo":"Rice"};
+    const cropSelect = document.getElementById("cropSelect");
+    if(cropSelect){
+      for(const option of cropSelect.options){
+        const vi = option.value;
+        option.textContent = lang === "en" ? (cropEnglish[vi] || vi) : vi;
+      }
+    }
     document.documentElement.lang=lang;
     const btn=document.getElementById("langToggle");
     if(btn){ const label=lang==="vi"?"VI | EN":"EN | VI"; if(btn.textContent!==label) btn.textContent=label; }
