@@ -249,7 +249,8 @@ if ('serviceWorker' in navigator) {
     if(cropSelect){
       for(const option of cropSelect.options){
         const vi = option.value;
-        option.textContent = lang === "en" ? (cropEnglish[vi] || vi) : vi;
+        const translated = lang === "en" ? (cropEnglish[vi] || vi) : vi;
+        if(option.textContent !== translated) option.textContent = translated;
       }
     }
     document.documentElement.lang=lang;
